@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap');
+
+* { box-sizing: border-box; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+body {
+    margin: 0; padding: 0;
+    background-color: #000;
+    font-family: 'Montserrat', sans-serif;
+    color: white; 
+    height: 100vh; height: 100dvh; /* Supporto per mobile browser bars */
+    display: flex; flex-direction: column;
+    overflow: hidden;
+}
+
+.casino-bg {
+    position: absolute; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #1a0b2e 0%, #000000 100%);
+    z-index: -1;
+}
+
+/* --- WELCOME SCREEN (Mobile Friendly) --- */
+.welcome-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 2000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px;
+}
+.info-scroll {
+    width: 100%; flex: 1; overflow-y: auto;
+    background: #111; border: 2px solid #b8860b; border-radius: 10px;
+    padding: 15px; text-align: center; margin-bottom: 20px;
+}
+.paytable-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pay-item { display: flex; flex-direction: column; align-items: center; background: #222; padding: 5px; border-radius: 5px; }
+.pay-item img { width: 40px; height: 40px; }
+.pay-item span { font-size: 0.7rem; color: #ffd700; margin-top: 5px;}
+.rules-section { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+.rule-box { background: #222; padding: 10px; border-radius: 5px; border: 1px solid #444; }
+.rule-box p { font-size: 0.9rem; margin: 5px 0 0 0; }
+.mini-icon { width: 40px; }
+
+.btn-play-game {
+    width: 100%; padding: 15px;
+    background: linear-gradient(180deg, #ffd700, #ff8c00);
+    border: none; border-radius: 50px;
+    font-size: 1.5rem; font-weight: bold; color: #330000;
+    box-shadow: 0 0 20px #ff8c00;
+}
+
+/* --- LAYOUT DI GIOCO --- */
+.hidden-game { display: none !important; }
+
+.game-wrapper { 
+    display: flex; flex-direction: column; 
+    width: 100%; height: 100%; 
+    padding: 10px 5px 20px 5px; /* Spazio per la safe area in basso */
+    gap: 10px;
+}
+
+/* HEADER */
+.header { text-align: center; flex-shrink: 0; }
+.logo-text, .logo-text-small { 
+    font-family: 'Cinzel', serif; margin: 0; 
+    background: linear-gradient(to bottom, #fff, #ccc); 
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+}
+.logo-text-small { font-size: 1.8rem; }
+.logo-text-small span { color: #ffd700; -webkit-text-fill-color: #ffd700; }
+
+.jackpot-box { 
+    background: rgba(50,0,0,0.5); 
+    border-bottom: 2px solid #ff0000; 
+    display: inline-block; padding: 2px 20px; margin-top: 5px;
+}
+.jackpot-label { display: block; font-size: 0.6rem; color: #ff5555; letter-spacing: 2px;}
+.jackpot-value { color: #ff3333; font-size: 1.2rem; font-family: 'Cinzel', serif; text-shadow: 0 0 5px red; }
+
+/* --- SLOT FRAME (Cuore del gioco) --- */
+/* Altezza fissa al 50% dell'altezza schermo per dare spazio ai controlli */
+.slot-frame {
+    position: relative;
+    width: 100%;
+    height: 50vh; /* IMPORTANT: Corrisponde al JS */
+    background: #000;
+    border: 3px solid #444; border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    flex-shrink: 0; 
+}
+
+.reels-container { display: flex; height: 100%; width: 100%; gap: 2px; }
+.reel-col { flex: 1; height: 100%; overflow: hidden; position: relative; background: rgba(255,255,255,0.05); }
+.reel { position: absolute; top: 0; left: 0; width: 100%; }
+
+/* SIMBOLI */
+/* L'altezza deve essere 1/3 dell'altezza del frame (50vh / 3 = 16.66vh) */
+.symbol-box { 
+    width: 100%; height: 16.66vh; 
+    padding: 3px; display: flex; justify-content: center; align-items: center; 
+}
+.symbol-card { 
+    width: 100%; height: 100%; 
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 4px; position: relative;
+}
+.symbol { width: 90%; height: 90%; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.8)); z-index: 2; }
+.blur { filter: blur(10px); }
+
+/* FRAME STYLES (Semplificati per mobile) */
+.frame-id-1 { border: 2px solid #555; background: #222; }
+.frame-id-2 { border: 2px solid #8d6e63; background: #3e2723; }
+.frame-id-3 { border: 2px dashed #777; background: #111; }
+.frame-id-4 { border: 2px solid #cd7f32; background: #210; }
+.frame-id-5 { border: 2px double #aaa; background: #111; }
+.frame-id-6 { border: 2px solid #0f0; background: #010; }
+.frame-id-7 { border: 2px solid #f00; background: #200; }
+.frame-id-8 { border: 2px solid #0ff; background: #002; }
+.frame-id-9 { border: 2px solid #ffd700; background: radial-gradient(#320, #000); }
+.frame-id-10 { border: 2px solid #f0f; background: #202; }
+.frame-id-11 { border: 2px dashed #fff; background: #203; border-radius: 50%; }
+.frame-id-12 { border: 2px solid transparent; background: linear-gradient(45deg, red, blue); animation: rgb-glow 2s infinite; }
+.wild-badge { position: absolute; bottom: 0; width: 100%; font-size: 0.5rem; background: purple; text-align: center; z-index: 5;}
+
+/* VINCITA OVERLAY SUI RULLI */
+.win-screen-mobile {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.8); border: 1px solid #0f0; border-radius: 20px;
+    padding: 5px 20px; z-index: 10; pointer-events: none;
+}
+#win-display { font-size: 1.2rem; font-weight: bold; color: #0f0; text-shadow: 0 0 5px #0f0; white-space: nowrap; }
+
+/* --- CONTROLLI (Area inferiore) --- */
+.controls-area { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
+
+/* Info Row */
+.info-row { display: flex; justify-content: space-between; padding: 0 10px; }
+.screen-mobile { text-align: left; }
+.screen-mobile span { font-size: 0.7rem; color: #888; display: block; }
+.screen-mobile div { font-size: 1.1rem; color: #fff; font-weight: bold; }
+.fs-screen { text-align: right; color: #f0f; }
+.fs-screen div { color: #f0f; text-shadow: 0 0 5px #f0f; }
+
+/* Actions Row */
+.actions-row { display: flex; justify-content: space-between; align-items: center; padding: 0 5px; }
+.speed-control { background: #222; border-radius: 20px; padding: 3px; display: flex; gap: 2px; }
+.btn-speed { background: transparent; border: none; font-size: 1rem; padding: 5px 8px; border-radius: 50%; opacity: 0.5; }
+.btn-speed.active { background: #444; opacity: 1; box-shadow: 0 0 5px #fff; }
+.btn-buy-bonus { 
+    background: linear-gradient(90deg, #b8860b, #ffd700); 
+    border: none; border-radius: 20px; 
+    padding: 8px 15px; color: #000; font-weight: bold; font-size: 0.8rem;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* Play Row (Bet & Spin) */
+.play-row { 
+    display: flex; align-items: center; gap: 10px; 
+    background: #111; padding: 10px; border-radius: 20px 20px 0 0; border-top: 1px solid #333;
+}
+
+.bet-control { 
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #000; border-radius: 10px; padding: 5px; height: 60px;
+}
+.bet-label { font-size: 0.6rem; color: #aaa; margin-bottom: 2px; }
+.bet-stepper { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.bet-stepper span { font-size: 1rem; font-weight: bold; min-width: 50px; text-align: center; }
+.btn-circle { width: 30px; height: 30px; border-radius: 50%; background: #333; color: #fff; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; padding: 0;}
+
+.btn-spin {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffd700, #ff8c00);
+    border: 4px solid #fff;
+    color: #330000; font-weight: 900; font-size: 1.2rem;
+    box-shadow: 0 0 20px #ff8c00;
+    flex-shrink: 0;
+}
+.btn-spin:active { transform: scale(0.95); }
+
+.btn-auto {
+    width: 40px; height: 40px; border-radius: 50%; background: #222; border: 1px solid #444; color: #fff;
+}
+.btn-auto.active { background: #f00; border-color: #f00; animation: pulse-auto 1s infinite; }
+
+@keyframes pulse-auto { 50% { opacity: 0.5; } }
+@keyframes rgb-glow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+
+/* ANIMAZIONI VINCITA */
+.reels-container.dimmed .symbol-card { opacity: 0.3; filter: grayscale(100%); }
+.reels-container.dimmed .symbol-card.winner { opacity: 1; filter: none; z-index: 10; transform: scale(1.1); transition: transform 0.3s; box-shadow: 0 0 15px #fff; }
+
+/* OVERLAYS */
+#win-overlay, #bonus-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 3000; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+#win-overlay.visible, #bonus-overlay.visible { opacity: 1; pointer-events: auto; }
+.win-content, .bonus-content { text-align: center; background: radial-gradient(#400, #000); padding: 30px; border: 2px solid #ffd700; border-radius: 20px; width: 90%; }
+#win-title { font-family: 'Cinzel', serif; font-size: 3rem; color: #ffd700; margin: 0; }
+#win-amount { font-size: 2.5rem; margin: 10px 0; color: #fff; }
+.btn-start-bonus { padding: 15px 40px; font-size: 1.2rem; background: #0f0; color: #000; border-radius: 30px; margin-top: 15px; border: none; font-weight: bold;}
